@@ -1,0 +1,67 @@
+* { box-sizing: border-box;
+     margin: 0; 
+     padding: 0; }
+body { font-family: Arial, sans-serif; 
+    background: #fff; 
+    padding: 2rem 1rem; }
+#app { max-width: 620px; margin: auto; }
+
+#stats { display: flex;
+     gap: 24px;
+      margin-bottom: 1.5rem; }
+.stat-num { font-size: 20px; font-weight: 500; }
+.stat-lbl { font-size: 12px; color: #999; }
+
+#add-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+#new-task { flex: 1; height: 34px; padding: 0 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
+#add-btn { height: 34px; padding: 0 14px; border: 1px solid #ddd; border-radius: 6px; background: #fff; cursor: pointer; font-size: 14px; }
+
+#toolbar { display: flex; gap: 8px; margin-bottom: 1rem; }
+#search { flex: 1; height: 34px; padding: 0 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
+.filter-btn { height: 34px; padding: 0 12px; border: 1px solid #ddd; border-radius: 20px; background: #fff; cursor: pointer; font-size: 13px; }
+.filter-btn.active { background: #f0f0f0; font-weight: 500; }
+
+#task-list { list-style: none; }
+.task-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.task-item.done .task-text { text-decoration: line-through; color: #bbb; }
+.task-item.ui-sortable-helper { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 10px; border-radius: 6px; }
+.task-item.ui-sortable-placeholder { height: 42px; border-bottom: 2px dashed #eee; visibility: visible !important; }
+
+.drag-handle { color: #ccc; cursor: grab; flex-shrink: 0; }
+.check-btn { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #ccc; background: none; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.check-btn.checked { border-color: #4caf50; background: #e8f5e9; }
+.check-btn svg { display: none; }
+.check-btn.checked svg { display: block; }
+.task-text { flex: 1; font-size: 14px; cursor: pointer; }
+.edit-input { flex: 1; font-size: 14px; border: none; outline: none; border-bottom: 1px solid #ccc; }
+.del-btn { background: none; border: none; cursor: pointer; color: #ccc; font-size: 15px; }
+.del-btn:hover { color: #e53935; }
+
+#empty { text-align: center; padding: 2rem; color: #ccc; font-size: 14px; display: none; }
+
+#toolbar .f-btn { height: 34px; padding: 0 12px; border: 1px solid #ddd; border-radius: 20px; background: #fff; cursor: pointer; font-size: 13px; }
+#toolbar .f-btn.active { background: #f0f0f0; font-weight: 500; }
+
+#slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 1.25rem; }
+.slot { padding: 10px 12px; border-radius: 6px; border: 1px solid #eee; background: #fff; cursor: pointer; }
+.slot .time { font-size: 14px; font-weight: 500; }
+.slot .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; background: #4caf50; }
+.slot.selected { border-color: #2980b9; }
+.slot.selected .dot { background: #2980b9; }
+.slot.booked { background: #f9f9f9; cursor: default; }
+.slot.booked .time { color: #bbb; }
+.slot.booked .dot { background: #ddd; }
+
+#action-row { display: flex; gap: 8px; align-items: center; margin-bottom: 1.5rem; }
+#book-btn, #cancel-btn { height: 32px; padding: 0 14px; font-size: 13px; border: 1px solid #ddd; border-radius: 6px; background: #fff; cursor: pointer; }
+#book-btn:disabled, #cancel-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+#cancel-btn:not(:disabled):hover { color: #e53935; border-color: #e53935; }
+#msg { font-size: 12px; color: #999; }
+
+#bookings-section { border-top: 1px solid #f0f0f0; padding-top: 1rem; }
+.sec-label { font-size: 12px; color: #999; margin-bottom: 10px; }
+#booking-list { list-style: none; }
+#booking-list li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+.cancel-x { background: none; border: none; cursor: pointer; color: #ccc; font-size: 14px; }
+.cancel-x:hover { color: #e53935; }
+#no-bookings { font-size: 13px; color: #ccc; }

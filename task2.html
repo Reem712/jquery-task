@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Booking</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1>Appointment Booking</h1>
+
+  <div id="stats">
+    <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">total</div></div>
+    <div class="stat"><div class="stat-num" id="s-booked">0</div><div class="stat-lbl">booked</div></div>
+    <div class="stat"><div class="stat-num" id="s-avail">0</div><div class="stat-lbl">available</div></div>
+  </div>
+
+  <div id="toolbar">
+    <button class="f-btn active" data-f="all">All</button>
+    <button class="f-btn" data-f="available">Available</button>
+    <button class="f-btn" data-f="booked">Booked</button>
+  </div>
+
+  <div id="slots"></div>
+
+  <div id="action-row">
+    <button id="book-btn" disabled>Book slot</button>
+    <button id="cancel-btn" disabled>Cancel booking</button>
+    <span id="msg">Select a slot above</span>
+  </div>
+
+  <div id="bookings-section">
+    <h3>My bookings</h3>
+    <ul id="booking-list"></ul>
+    <div id="no-bookings">No bookings yet.</div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Management Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1>Task Dashboard</h1>
+  <div id="stats">
+    <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">total</div></div>
+    <div class="stat"><div class="stat-num" id="s-done">0</div><div class="stat-lbl">done</div></div>
+    <div class="stat"><div class="stat-num" id="s-left">0</div><div class="stat-lbl">left</div></div>
+  </div>
+  <div id="add-row">
+    <input id="new-task" type="text" placeholder="Add a task...">
+    <button id="add-btn">+ Add</button>
+  </div>
+  <div id="toolbar">
+    <input id="search" type="text" placeholder="Search...">
+    <button class="filter-btn active" data-f="all">All</button>
+    <button class="filter-btn" data-f="active">Active</button>
+    <button class="filter-btn" data-f="done">Done</button>
+  </div>
+  <ul id="task-list"></ul>
+  <div id="empty">No tasks here.</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
